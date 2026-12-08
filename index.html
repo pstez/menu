@@ -57,15 +57,21 @@
     <script>
         const uzytkownik = 'pstez';
         const kontener = document.getElementById('lista');
+        const adresApi = 'https://' + 'https://github.com' + uzytkownik + '/repos?sort=created';
 
-        fetch(`https://github.com{uzytkownik}/repos?sort=created`)
-            .then(odpowiedz => odpowiedz.json())
+        fetch(adresApi)
+            .then(odpowiedz => {
+                if (!odpowiedz.ok) {
+                    throw new Error('Błąd sieci');
+                }
+                return odpowiedz.json();
+            })
             .then(repozytoria => {
                 kontener.innerHTML = '';
                 repozytoria.forEach(repo => {
-                    if (repo.name.toLowerCase() !== `${uzytkownik}.github.io`) {
+                    if (repo.name.toLowerCase() !== uzytkownik + '.github.io') {
                         const link = document.createElement('a');
-                        link.href = `https://${uzytkownik}.github.io/${repo.name}/`;
+                        link.href = 'https://' + uzytkownik + '.github.io/' + repo.name + '/';
                         link.className = 'kafelek';
                         link.textContent = repo.name;
                         kontener.appendChild(link);
