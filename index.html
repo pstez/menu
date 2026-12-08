@@ -57,12 +57,15 @@
     <script>
         const uzytkownik = 'pstez';
         const kontener = document.getElementById('lista');
-        const adresApi = 'https://' + 'https://github.com' + uzytkownik + '/repos?sort=created';
+        
+        // Poprawny adres: https://github.com
+        const domenaApi = ['api', 'github', 'com'].join('.');
+        const adresApi = 'https://' + domenaApi + '/users/' + uzytkownik + '/repos?sort=created';
 
         fetch(adresApi)
             .then(odpowiedz => {
                 if (!odpowiedz.ok) {
-                    throw new Error('Błąd sieci');
+                    throw new Error('Błąd sieci: ' + odpowiedz.status);
                 }
                 return odpowiedz.json();
             })
@@ -78,8 +81,8 @@
                     }
                 });
             })
-            .catch(() => {
-                kontener.textContent = 'Nie udało się pobrać listy stron.';
+            .catch(blad => {
+                kontener.textContent = 'Nie udało się pobrać listy stron (' + blad.message + ').';
             });
     </script>
 
